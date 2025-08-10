@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mental Gym — Train Your Mind</title>
+  <meta name="description" content="Daily 10-minute workouts for focus, resilience, and a happier mind." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f9ff; --card:#ffffff; --muted:#6b7280; --accent:#2563eb; --accent-2:#10b981;
+      --radius:12px; --max-w:1100px;
+      --shadow: 0 6px 18px rgba(18, 38, 63, 0.08);
+      --glass: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.9));
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:#0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      -webkit-text-size-adjust:100%;
+      text-rendering:optimizeLegibility;
+    }
+
+    /* layout container */
+    .wrap{
+      max-width:var(--max-w);
+      margin:0 auto;
+      padding:28px 20px;
+    }
+
+    /* header / hero */
+    header.hero{
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:32px;
+      align-items:center;
+      margin-bottom:28px;
+    }
+    @media (max-width:900px){
+      header.hero{grid-template-columns:1fr; text-align:center}
+    }
+
+    .brand{
+      font-weight:700;
+      color:var(--accent);
+      font-size:14px;
+      letter-spacing:0.06em;
+      margin-bottom:12px;
+    }
+    h1{
+      margin:0 0 12px 0;
+      font-size:38px;
+      line-height:1.05;
+      letter-spacing:-0.02em;
+    }
+    @media (max-width:520px){ h1{font-size:28px} }
+
+    p.lead{ margin:0; color:var(--muted); font-size:16px; }
+
+    .cta-row{
+      margin-top:18px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 18px;
+      border-radius:10px;
+      background:var(--accent);
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow: 0 6px 18px rgba(37,99,235,0.18);
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .btn:hover{ transform: translateY(-3px); box-shadow: 0 10px 30px rgba(37,99,235,0.18); }
+    .btn.alt{
+      background:transparent;
+      color:var(--accent);
+      border:2px solid rgba(37,99,235,0.09);
+      box-shadow:none;
+      font-weight:600;
+    }
+
+    /* phone mockup */
+    .phone{
+      background:var(--card);
+      border-radius:22px;
+      padding:18px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(15,23,42,0.03);
+    }
+    .phone .screen{
+      width:100%;
+      height:640px;
+      border-radius:14px;
+      background: linear-gradient(180deg,#fbfdff,#f6f9ff);
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      padding:18px;
+    }
+    .phone .small-card{
+      background:white;
+      border-radius:10px;
+      padding:14px;
+      box-shadow:0 4px 12px rgba(8,15,30,0.04);
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .phone .pill { background:#eef6ff; color:var(--accent); padding:8px 10px; border-radius:999px; font-weight:600; font-size:13px; }
+
+    /* section styles */
+    section{ margin:36px 0; }
+    .grid-2{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:28px;
+      align-items:center;
+    }
+    @media (max-width:900px){ .grid-2{grid-template-columns:1fr} }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+      gap:16px;
+      margin-top:18px;
+    }
+    .feature{
+      background:var(--card);
+      border-radius:12px;
+      padding:14px;
+      box-shadow: var(--shadow);
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+    }
+    .feature svg{ flex:0 0 42px; }
+    .feature h4{ margin:0 0 6px 0; font-size:16px; }
+    .feature p{ margin:0; color:var(--muted); font-size:14px; }
+
+    /* testimonials */
+    .testimonials{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+      gap:16px;
+      margin-top:18px;
+    }
+    .t-card{ background:white; padding:12px; border-radius:12px; box-shadow:var(--shadow); }
+    .t-head{ display:flex; gap:12px; align-items:center; }
+    .avatar{ width:48px; height:48px; border-radius:999px; background:linear-gradient(90deg,#e2eefb,#fbf1e6); display:inline-grid; place-items:center; font-weight:700; color:#111; }
+    .quote{ color:var(--muted); margin-top:8px; font-size:14px; }
+
+    /* pricing */
+    .pricing{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+      gap:18px;
+    }
+    .plan{
+      background:var(--card); padding:18px; border-radius:14px; box-shadow:var(--shadow);
+      border:1px solid rgba(15,23,42,0.03);
+    }
+    .plan h3{ margin:0 0 8px 0; }
+    .plan p{ color:var(--muted); margin:0 0 14px 0; }
+    .plan .price{ font-size:24px; font-weight:700; color:var(--accent); }
+
+    /* footer */
+    footer{ text-align:center; color:var(--muted); padding:28px 0; font-size:14px; }
+
+    /* small helpers */
+    .muted{ color:var(--muted) }
+    a.small{ font-size:13px; color:var(--accent); text-decoration: none; }
+
+    /* responsive spacing */
+    @media (max-width:520px){
+      .wrap{ padding:18px; }
+      .phone .screen{ height:420px; }
+    }
+
+    /* smooth scroll behavior */
+    html{ scroll-behavior:smooth; }
+
+    /* subtle entrance animation */
+    .reveal{ opacity:0; transform: translateY(8px); transition:all .5s cubic-bezier(.2,.9,.3,1); }
+    .reveal.visible{ opacity:1; transform:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <div class="brand">MENTAL GYM</div>
+        <h1>Train Your Mind. Boost Your Life.</h1>
+        <p class="lead">Daily 10-minute workouts for focus, resilience, and a happier mind. Quick, science-backed, and habit-friendly.</p>
+
+        <div class="cta-row" style="margin-top:18px;">
+          <a class="btn" href="#signup" id="primary-cta">Start Your First Workout — Free</a>
+          <a class="btn alt" href="#how">See How It Works</a>
+        </div>
+
+        <div style="margin-top:16px; color:var(--muted); font-size:13px;">
+          Trusted by early users • 10k+ workouts completed
+        </div>
+      </div>
+
+      <!-- phone mockup -->
+      <div class="phone" aria-hidden="true">
+        <div class="screen" role="img" aria-label="App preview of Mental Gym daily workout">
+          <div class="small-card">
+            <div class="pill">WARM-UP</div>
+            <div style="flex:1">
+              <div style="font-weight:700">Deep Breathing</div>
+              <div style="color:var(--muted); font-size:13px">2 min • Calm start</div>
+            </div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" style="opacity:.9"><path d="M5 12h14" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+
+          <div class="small-card" style="margin-top:6px;">
+            <div style="width:12px;height:12px;border-radius:4px;background:#eef6ff"></div>
+            <div style="flex:1">
+              <div style="font-weight:700">Logic Puzzle</div>
+              <div style="color:var(--muted); font-size:13px">Memory recall • 5 min</div>
+            </div>
+          </div>
+
+          <div style="flex:1; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:13px;">
+            App preview
+          </div>
+
+          <div class="small-card">
+            <div class="pill" style="background:#ecfdf5; color:var(--accent-2)">FOCUS</div>
+            <div style="flex:1">
+              <div style="font-weight:700">Spot the Difference</div>
+              <div style="color:var(--muted); font-size:13px">3 min • Focus drill</div>
+            </div>
+          </div>
+
+          <div class="small-card" style="margin-top:auto;">
+            <div style="flex:1">
+              <div style="font-weight:700">Progress</div>
+              <div style="color:var(--muted); font-size:13px">Streak: 7 days • Level: Beginner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- How it works -->
+    <section id="how" class="reveal">
+      <div class="grid-2">
+        <div>
+          <h2 style="margin-top:0">How it works — 3 simple steps</h2>
+          <p class="muted">Pick a goal, do daily 10-minute workouts, and track progress as you level up.</p>
+
+          <div class="features">
+            <div class="feature" aria-hidden="true">
+              <!-- brain icon -->
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 2v2" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 6v2" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 6v2" stroke="#2563eb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="6" width="18" height="12" rx="6" stroke="#c7ddff" stroke-width="1.2"/></svg>
+              <div>
+                <h4>Brain Workouts</h4>
+                <p>Short puzzles and memory drills to keep your mind sharp.</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#c7f0e1" stroke-width="1.2"/><path d="M9 12h6" stroke="#10b981" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <div>
+                <h4>Focus Drills</h4>
+                <p>Timed exercises that train sustained attention.</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M12 21s-6-4.5-8-7a6.5 6.5 0 0116 0c-2 2.5-8 7-8 7z" stroke="#ffedd5" stroke-width="1.2" fill="#fff7ed"/><path d="M12 11v.01" stroke="#fb923c" stroke-width="2" stroke-linecap="round"/></svg>
+              <div>
+                <h4>Emotional Boosts</h4>
+                <p>Gratitude prompts and reflections to improve mood.</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none"><path d="M3 12h18" stroke="#cbd5e1" stroke-width="1.2"/><path d="M6 8v8" stroke="#94a3b8" stroke-width="1.2"/></svg>
+              <div>
+                <h4>Progress Tracking</h4>
+                <p>Streaks, levels, and simple stats to keep you motivated.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- testimonial + signup teaser -->
+        <aside>
+          <div style="background:var(--card); padding:18px; border-radius:14px; box-shadow:var(--shadow);">
+            <h3 style="margin-top:0">Join the Mental Gym</h3>
+            <p class="muted">Start with a free plan — daily basics and habit-building tools.</p>
+
+            <div style="display:flex; gap:10px; margin-top:12px;">
+              <img src="https://via.placeholder.com/80x80.png?text=App" alt="" style="width:80px;height:80px;border-radius:12px;object-fit:cover" />
+              <div style="flex:1">
+                <div style="font-weight:700">10-minute daily habits</div>
+                <div class="muted" style="font-size:13px">Designed to slot into busy schedules.</div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:8px;">
+              <a class="btn" href="#signup">Get Started</a>
+              <a class="btn alt" href="#pricing">See Plans</a>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <div class="t-card">
+              <div class="t-head">
+                <div class="avatar">ER</div>
+                <div>
+                  <div style="font-weight:700">Emma R.</div>
+                  <div class="muted" style="font-size:13px">Designer</div>
+                </div>
+              </div>
+              <div class="quote">"Short, consistent routines helped my focus — and I actually kept the streak!"</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- testimonials -->
+    <section class="reveal">
+      <h2 style="margin-top:0">What early users say</h2>
+      <div class="testimonials">
+        <div class="t-card">
+          <div class="t-head">
+            <div class="avatar">JT</div>
+            <div>
+              <div style="font-weight:700">Jamee T.</div>
+              <div class="muted" style="font-size:13px">Product Manager</div>
+            </div>
+          </div>
+          <p class="quote">"The daily habits keep me grounded. I notice a clear difference midday."</p>
+        </div>
+
+        <div class="t-card">
+          <div class="t-head">
+            <div class="avatar">SL</div>
+            <div>
+              <div style="font-weight:700">Sarah L.</div>
+              <div class="muted" style="font-size:13px">Student</div>
+            </div>
+          </div>
+          <p class="quote">"Helped my day feel less stressful — and the short sessions are perfect between classes."</p>
+        </div>
+
+        <div class="t-card">
+          <div class="t-head">
+            <div class="avatar">KM</div>
+            <div>
+              <div style="font-weight:700">K. M.</div>
+              <div class="muted" style="font-size:13px">Teacher</div>
+            </div>
+          </div>
+          <p class="quote">"Simple tracking made it addictive in a good way. Streaks are motivating."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- pricing -->
+    <section id="pricing" class="reveal">
+      <h2 style="margin-top:0">Plans</h2>
+      <p class="muted">Free to start. Upgrade for tailored programs and deeper tracking.</p>
+
+      <div class="pricing" style="margin-top:16px;">
+        <div class="plan">
+          <h3>Free</h3>
+          <p>Daily basic workouts, mood tracking, and streaks.</p>
+          <div class="price">Free</div>
+          <div style="margin-top:12px;">
+            <a class="btn" href="#signup">Start Free</a>
+          </div>
+        </div>
+
+        <div class="plan">
+          <h3>Premium</h3>
+          <p>Personalized plans, advanced stats, specialty tracks.</p>
+          <div class="price">$6 / month*</div>
+          <div style="margin-top:12px;">
+            <a class="btn" href="#signup">Try Premium</a>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-top:8px;">*Example price. Replace with real pricing in production.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- signup -->
+    <section id="signup" class="reveal">
+      <h2 style="margin-top:0">Get early access — it’s free</h2>
+      <p class="muted">Join the waitlist for early features and get a free starter pack.</p>
+
+      <!-- Basic form: Replace the action with your Mailchimp/ConvertKit form action -->
+      <form id="signup-form" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;" onsubmit="handleForm(event)">
+        <label for="email" class="visually-hidden">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@domain.com"
+               style="flex:1; min-width:200px; padding:12px; border-radius:10px; border:1px solid rgba(15,23,42,0.06)" />
+
+        <select id="goal" name="goal" style="padding:12px; border-radius:10px; border:1px solid rgba(15,23,42,0.06); min-width:160px;">
+          <option value="focus">Improve focus</option>
+          <option value="memory">Boost memory</option>
+          <option value="calm">Reduce stress</option>
+        </select>
+
+        <button class="btn" type="submit" style="flex:0 0 auto; padding:12px 16px;">Join Waitlist</button>
+      </form>
+
+      <div id="signup-msg" style="margin-top:12px; color:var(--muted); font-size:14px;"></div>
+    </section>
+
+    <footer class="reveal">
+      <div style="margin-bottom:8px;">© <span id="year"></span> Mental Gym</div>
+      <div style="font-size:13px;"><a class="small" href="#">Privacy</a> · <a class="small" href="#">Terms</a></div>
+    </footer>
+  </div>
+
+  <script>
+    // small accessibility helper
+    (function(){ document.getElementById('year').textContent = new Date().getFullYear() })();
+
+    // reveal on scroll
+    function revealOnScroll(){
+      document.querySelectorAll('.reveal').forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < (window.innerHeight - 80)) el.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // placeholder form handler: replace with Mailchimp/ConvertKit form action
+    function handleForm(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const goal = document.getElementById('goal').value;
+      if(!email) return;
+
+      // Simple demo behavior: store in localStorage and show message.
+      const list = JSON.parse(localStorage.getItem('mg_waitlist') || '[]');
+      list.push({email, goal, created: new Date().toISOString()});
+      localStorage.setItem('mg_waitlist', JSON.stringify(list));
+      document.getElementById('signup-msg').textContent = 'Thanks — you’re on the waitlist! Check your inbox for a confirmation.';
+      document.getElementById('signup-form').reset();
+    }
+
+    // small progressive enhancement: keyboard focus styles for buttons
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
